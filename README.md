@@ -29,7 +29,7 @@ Output:
 ```bash
 python generate_kmer_tfidf.py \
   --sequences ../out/preprocess/merged_data.json \
-  --kmer 6 \
+  --min_df 1 \
   --outdir ../out/preprocess
   ```
 ### Generate node location vector for each node in pan-genome graph 
@@ -41,13 +41,13 @@ python generate_node2vec_pos.py \
   python generate_node2vec_pos.py \
   --graph ../out/preprocess/merged_graph_with_counts.graphml \
   --output ../out/preprocess/node2vec_embeddings.json \
-  --dim 128 \
-  --walk_length 20 \
+  --dim 64 \
+  --walk_length 10 \
   --context_size 10 \
   --walks_per_node 20 \
-  --epochs 10 \
+  --epochs 50 \
   --batch_size 128 \
-  --lr 0.02
+  --lr 0.01
 ```
   ### Option: Split train-test dataset (or use your predefined train-test)
 
@@ -56,14 +56,12 @@ python generate_node2vec_pos.py \
 python train_panex_gnn.py \
   --graphs_dir ../out/preprocess/ \
   --tfidf_json ../out/preprocess/node_kmer6_tfidf_vectors.json \
-  --node2vec_json ../out/preprocess/node2vec_embeddings_128.json \
+  --node2vec_json ../out/preprocess/node2vec_embeddings.json \
   --labels_csv ../data/ast_labels.csv \
   --train_list ../data/train_samples.txt \
   --test_list ../data/test_samples.txt \
   --out_dir ../out/results/ \
-  --epochs 100 \
-  --batch_size 32 \
-  --k_folds 5
+
   ```
   ## Find AMR markers
 ```bash
@@ -71,7 +69,7 @@ python evaluate_and_gradcam.py \
   --labels ../data/ast_labels.csv \
   --test_list ../data/test_samples.txt \
   --kmer_json ../out/preprocess/node_kmer6_tfidf_vectors.json \
-  --loc_json ../out/preprocess/node2vec_embeddings_128.json \
+  --loc_json ../out/preprocess/node2vec_embeddings.json \
   --graphs_dir ../out/preprocess/ \
   --models_dir ../out/results/ \
   --out_dir ../out/results/
