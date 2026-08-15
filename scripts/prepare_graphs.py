@@ -276,7 +276,7 @@ def combine_graphs(output_dir):
     node_occurrences = {}
     edge_occurrences = {}
     
-    graphml_files = [os.path.join(root, file) for root, _, files in os.walk(output_dir) if file.endswith('_graph.graphml')]
+    graphml_files = [os.path.join(root, file) for root, _, files in os.walk(output_dir) for file in files if file.endswith('_graph.graphml')]
     
     print(f"--> Found {len(graphml_files)} graphs to combine...")
     for filepath in graphml_files:
@@ -307,7 +307,7 @@ def combine_hash_sequences(output_dir):
     """
     Step 5: Merge sequence hash maps into a single JSON dictionary.
     """
-    json_files = [os.path.join(root, file) for root, _, files in os.walk(output_dir) if file.endswith('_sequence_hash_to_sequence_map.json')]
+    json_files = [os.path.join(root, file) for root, _, files in os.walk(output_dir) for file in files if file.endswith('_sequence_hash_to_sequence_map.json')]
     
     merged_json_data = {}
     print(f"--> Found {len(json_files)} sequence map files to merge...")
